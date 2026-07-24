@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국토지신탁 도시정비 BP 사례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E1620;
+  --ink2: #26333F;
+  --cream: #F4EFE6;
+  --cream2: #EAE3D6;
+  --paper: #FBF8F2;
+  --blue: #1B4FD8;
+  --blue-deep: #12308A;
+  --green: #0D7A5F;
+  --amber: #B4761F;
+  --gray: #77808B;
+  --line: #E1D9CB;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+.serif { font-family: 'Fraunces', serif; }
+
+/* ── HEADER ── */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(244,239,230,0.82); backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  max-width: 1180px; margin: 0 auto; padding: 0 48px;
+  height: 66px; display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.logo-mark {
+  width: 34px; height: 34px; background: var(--ink);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.logo-mark span { color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: -0.5px; }
+.logo-name { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+.logo-sub { font-size: 11px; color: var(--gray); font-weight: 400; }
+.header-tag {
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gray); font-weight: 700;
+}
+
+/* ── HERO ── */
+.hero { position: relative; padding: 120px 0 84px; }
+.hero-watermark {
+  position: absolute; right: -20px; top: 40px; z-index: 0;
+  font-family: 'DM Serif Display', serif; font-size: 380px; line-height: 0.8;
+  color: var(--cream2); opacity: 0.55; pointer-events: none; user-select: none;
+  letter-spacing: -0.04em;
+}
+.hero-in { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blue); font-weight: 700; margin-bottom: 30px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1.5px; background: var(--blue); }
+.hero h1 {
+  font-family: 'Fraunces', serif; font-weight: 600;
+  font-size: clamp(46px, 7vw, 92px); line-height: 1.04;
+  letter-spacing: -0.02em; color: var(--ink); margin-bottom: 30px;
+}
+.hero h1 .accent {
+  font-family: 'DM Serif Display', serif; font-weight: 400; font-style: italic;
+  color: var(--blue);
+}
+.hero-sub {
+  font-size: 18px; line-height: 1.75; color: var(--ink2);
+  max-width: 600px; font-weight: 300;
+}
+.hero-meta {
+  margin-top: 56px; display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-end;
+}
+.hm-num { font-family: 'DM Serif Display', serif; font-size: 46px; line-height: 1; color: var(--ink); }
+.hm-label { font-size: 12px; color: var(--gray); letter-spacing: 0.06em; margin-top: 8px; }
+.hm-divider { width: 1px; height: 46px; background: var(--line); }
+
+/* ── SECTION LABEL ── */
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 0 34px; border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 48px;
+}
+.sec-head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
+.sec-head .count { font-size: 13px; color: var(--gray); letter-spacing: 0.08em; }
+
+/* ── CASES ── */
+.cases { padding: 20px 0 110px; }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+.case-card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line); border-radius: 20px;
+  overflow: hidden; text-decoration: none; color: inherit;
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s, border-color 0.35s;
+  min-height: 340px;
+}
+.case-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px -20px rgba(14,22,32,0.28);
+  border-color: transparent;
+}
+/* colored top panel */
+.c-panel {
+  position: relative; padding: 30px 32px 26px;
+  background: var(--accent); color: #fff; overflow: hidden;
+}
+.c-panel::after {
+  content: ""; position: absolute; right: -40px; bottom: -70px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.c-index {
+  font-family: 'DM Serif Display', serif; font-size: 15px;
+  color: rgba(255,255,255,0.7); letter-spacing: 0.05em;
+}
+.c-loc {
+  position: absolute; top: 30px; right: 32px;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85); font-weight: 700;
+}
+.c-bignum {
+  font-family: 'DM Serif Display', serif; font-size: 60px; line-height: 1;
+  margin-top: 18px; letter-spacing: -0.01em; position: relative; z-index: 1;
+}
+.c-bignum small { font-size: 26px; margin-left: 2px; }
+.c-bignum-label { font-size: 12.5px; color: rgba(255,255,255,0.82); margin-top: 6px; position: relative; z-index: 1; }
+/* body */
+.c-body { padding: 26px 32px 30px; display: flex; flex-direction: column; flex: 1; }
+.c-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 25px; letter-spacing: -0.01em; margin-bottom: 12px; }
+.c-desc { font-size: 14.5px; color: var(--gray); line-height: 1.7; flex: 1; }
+.c-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line);
+}
+.c-cta { font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.c-arrow {
+  width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+.case-card:hover .c-arrow { background: var(--ink); color: #fff; transform: rotate(-45deg); }
+.c-tags { font-size: 11.5px; color: var(--gray); letter-spacing: 0.04em; }
+
+/* soon card */
+.case-card.soon {
+  background: transparent; border: 1.5px dashed var(--line);
+  align-items: center; justify-content: center; text-align: center;
+  min-height: 340px; padding: 40px;
+}
+.case-card.soon:hover { transform: none; box-shadow: none; border-color: var(--gray); }
+.soon-plus { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--line); margin-bottom: 10px; }
+.soon-t { font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; margin-bottom: 8px; color: var(--ink2); }
+.soon-d { font-size: 13px; color: var(--gray); max-width: 240px; }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); color: rgba(255,255,255,0.55); }
+.footer-in {
+  max-width: 1180px; margin: 0 auto; padding: 52px 48px;
+  display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; font-size: 12px;
+}
+footer .f-brand { font-family: 'Fraunces', serif; font-weight: 600; color: #fff; font-size: 17px; margin-bottom: 6px; }
+footer p { margin-bottom: 5px; max-width: 560px; line-height: 1.7; }
+footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+
+@media (max-width: 860px) {
+  .wrap, .header-in { padding-left: 24px; padding-right: 24px; }
+  .footer-in { padding: 40px 24px; }
+  .hero { padding: 72px 0 56px; }
+  .hero-watermark { font-size: 200px; top: 20px; right: -10px; }
+  .hero-meta { gap: 32px; }
+  .case-grid { grid-template-columns: 1fr; gap: 22px; }
+  .sec-head h2 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a href="https://www.koreit.co.kr/main.html" class="logo" target="_blank" rel="noopener">
+      <div class="logo-mark"><span>KR</span></div>
+      <div>
+        <div class="logo-name">한국토지신탁</div>
+        <div class="logo-sub">Korea Land Trust</div>
+      </div>
+    </a>
+    <span class="header-tag">Urban Renewal · Best Practice</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-watermark" aria-hidden="true">BP</div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">Korea Land Trust · Case Studies</div>
+    <h1>신탁이 만든 차이,<br><span class="accent">사례로</span> 증명합니다.</h1>
+    <p class="hero-sub">수익성, 일조권, 사업성 — 각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지, 실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
+    <div class="hero-meta">
+      <div>
+        <div class="hm-num" id="count">2</div>
+        <div class="hm-label">등록된 사례</div>
+      </div>
+      <div class="hm-divider"></div>
+      <div>
+        <div class="hm-num">100<span style="font-size:24px">%</span></div>
+        <div class="hm-label">실측 데이터 기반</div>
+      </div>
+      <div class="hm-divider"></div>
+      <div>
+        <div class="hm-num">KR</div>
+        <div class="hm-label">한국토지신탁 도시재생</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Case Studies</h2>
+      <span class="count" id="seccount">— 사례</span>
+    </div>
+    <div class="case-grid" id="grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <div>
+      <div class="f-brand">한국토지신탁 (KOREIT)</div>
+      <p>본 자료는 한국토지신탁(주)의 자산이므로 무단 배포 및 전용을 금합니다. 상기 수치는 특정 사업 사례 기준이며 모든 사업에 동일하게 적용되지 않을 수 있습니다.</p>
+    </div>
+    <div style="white-space:nowrap;">
+      <a href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── 사례 목록: 여기에 한 줄만 추가하면 카드가 자동 생성됩니다 ──
+const CASES = [
+  {
+    loc: "여의도 · 재건축",
+    title: "여의도 장미 아파트",
+    desc: "3번의 사업불가 판정을 받은 사업. 일조권을 설계 이전에 3개월간 치열하게 검토해 돌파구를 찾았습니다.",
+    bignum: "3<small>개월</small>", bigLabel: "일조권 집중 검토 기간",
+    tags: "일조권 · 사업성 검토",
+    accent: "#1B4FD8",
+    url: "https://koreit-case.github.io/jangmi/"
+  },
+  {
+    loc: "대전 · 재건축",
+    title: "대전 용운주공",
+    desc: "수익성 부족으로 정체됐던 재건축. 조합에서 신탁으로 전환한 후 수입 증가와 비용 절감을 동시에 실현했습니다.",
+    bignum: "603<small>억</small>", bigLabel: "총 이익 개선 (조합 대비)",
+    tags: "신탁전환 · 수익성 개선",
+    accent: "#0D7A5F",
+    url: "https://koreit-case.github.io/yongwoon/"
+  }
+  // { loc:"...", title:"...", desc:"...", bignum:"...", bigLabel:"...", tags:"...", accent:"#...", url:"https://koreit-case.github.io/새사례/" },
+];
+
+const grid = document.getElementById('grid');
+CASES.forEach((c, i) => {
+  const a = document.createElement('a');
+  a.className = 'case-card';
+  a.href = c.url;
+  a.style.setProperty('--accent', c.accent);
+  a.innerHTML = `
+    <div class="c-panel">
+      <div class="c-index">${String(i + 1).padStart(2, '0')}</div>
+      <div class="c-loc">${c.loc}</div>
+      <div class="c-bignum">${c.bignum}</div>
+      <div class="c-bignum-label">${c.bigLabel}</div>
+    </div>
+    <div class="c-body">
+      <div class="c-title">${c.title}</div>
+      <div class="c-desc">${c.desc}</div>
+      <div class="c-foot">
+        <span class="c-cta">사례 자세히 보기</span>
+        <span class="c-arrow">→</span>
+      </div>
+      <div class="c-tags" style="margin-top:14px;">${c.tags}</div>
+    </div>
+  `;
+  grid.appendChild(a);
+});
+
+// "다음 사례" 자리표시 카드
+const soon = document.createElement('div');
+soon.className = 'case-card soon';
+soon.innerHTML = `
+  <div class="soon-plus">＋</div>
+  <div class="soon-t">사례는 계속 추가됩니다</div>
+  <div class="soon-d">새 BP 사례가 준비되는 대로 이곳에 등록됩니다.</div>`;
+grid.appendChild(soon);
+
+document.getElementById('count').textContent = CASES.length;
+document.getElementById('seccount').textContent = CASES.length + '개 사례';
+</script>
+
+</body>
+</html>
