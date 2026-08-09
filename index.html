@@ -37,7 +37,7 @@ body {
 /* ── HEADER ── */
 header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(244,239,230,0.82); backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(244,239,230,0.94); backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--line);
 }
 .header-in {
@@ -59,7 +59,7 @@ header {
 }
 
 /* ── HERO ── */
-.hero { position: relative; padding: 120px 0 84px; }
+.hero { position: relative; padding: 120px 0 76px; background: var(--cream); }
 .hero-watermark {
   position: absolute; right: -20px; top: 40px; z-index: 0;
   font-family: 'DM Serif Display', serif; font-size: 380px; line-height: 0.8;
@@ -86,12 +86,15 @@ header {
   font-size: 18px; line-height: 1.75; color: var(--ink2);
   max-width: 600px; font-weight: 300;
 }
-.hero-meta {
-  margin-top: 56px; display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-end;
+/* ── METRICS BAND (반전) ── */
+.metrics { background: var(--ink); color: var(--cream); }
+.metrics-in {
+  padding-top: 34px; padding-bottom: 34px;
+  display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-end;
 }
-.hm-num { font-family: 'DM Serif Display', serif; font-size: 46px; line-height: 1; color: var(--ink); }
-.hm-label { font-size: 12px; color: var(--gray); letter-spacing: 0.06em; margin-top: 8px; }
-.hm-divider { width: 1px; height: 46px; background: var(--line); }
+.hm-num { font-family: 'DM Serif Display', serif; font-size: 46px; line-height: 1; color: var(--cream); }
+.hm-label { font-size: 12px; color: rgba(255,255,255,0.58); letter-spacing: 0.06em; margin-top: 8px; }
+.hm-divider { width: 1px; height: 46px; background: rgba(255,255,255,0.2); }
 
 /* ── SECTION LABEL ── */
 .sec-head {
@@ -102,8 +105,8 @@ header {
 .sec-head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
 .sec-head .count { font-size: 13px; color: var(--gray); letter-spacing: 0.08em; }
 
-/* ── CASES ── */
-.cases { padding: 20px 0 110px; }
+/* ── CASES (반 톤 다운) ── */
+.cases { padding: 76px 0 110px; background: var(--cream2); }
 .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 
 .case-card {
@@ -163,12 +166,12 @@ header {
 
 /* soon card */
 .case-card.soon {
-  background: transparent; border: 1.5px dashed var(--line);
+  background: transparent; border: 1.5px dashed #D3C8B5;
   align-items: center; justify-content: center; text-align: center;
   min-height: 340px; padding: 40px;
 }
 .case-card.soon:hover { transform: none; box-shadow: none; border-color: var(--gray); }
-.soon-plus { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--line); margin-bottom: 10px; }
+.soon-plus { font-family: 'DM Serif Display', serif; font-size: 44px; color: #C6BAA5; margin-bottom: 10px; }
 .soon-t { font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; margin-bottom: 8px; color: var(--ink2); }
 .soon-d { font-size: 13px; color: var(--gray); max-width: 240px; }
 
@@ -185,9 +188,10 @@ footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
 @media (max-width: 860px) {
   .wrap, .header-in { padding-left: 24px; padding-right: 24px; }
   .footer-in { padding: 40px 24px; }
-  .hero { padding: 72px 0 56px; }
+  .hero { padding: 72px 0 48px; }
   .hero-watermark { font-size: 200px; top: 20px; right: -10px; }
-  .hero-meta { gap: 32px; }
+  .metrics-in { gap: 32px; padding-top: 28px; padding-bottom: 28px; }
+  .cases { padding: 52px 0 72px; }
   .case-grid { grid-template-columns: 1fr; gap: 22px; }
   .sec-head h2 { font-size: 22px; }
 }
@@ -210,16 +214,19 @@ footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
     <div class="eyebrow">KOREIT · Case Studies</div>
     <h1>신탁이 만든 차이,<br><span class="accent">사례로</span> 증명합니다.</h1>
     <p class="hero-sub">각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지,<br>실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
-    <div class="hero-meta">
-      <div>
-        <div class="hm-num" id="count">2</div>
-        <div class="hm-label">등록된 사례</div>
-      </div>
-      <div class="hm-divider"></div>
-      <div>
-        <div class="hm-num">100<span style="font-size:24px">%</span></div>
-        <div class="hm-label">실측 데이터 기반</div>
-      </div>
+  </div>
+</section>
+
+<section class="metrics">
+  <div class="wrap metrics-in">
+    <div>
+      <div class="hm-num" id="count">2</div>
+      <div class="hm-label">등록된 사례</div>
+    </div>
+    <div class="hm-divider"></div>
+    <div>
+      <div class="hm-num">100<span style="font-size:24px">%</span></div>
+      <div class="hm-label">실측 데이터 기반</div>
     </div>
   </div>
 </section>
