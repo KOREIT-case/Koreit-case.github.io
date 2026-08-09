@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디자인 시안 비교 | 한국토지신탁 도시정비 BP 사례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E1620; --ink2: #3A4550; --gray: #77808B;
+  --cream: #F4EFE6; --cream2: #EAE3D6; --paper: #FBF8F2; --line: #DED5C6;
+  --blue: #1B4FD8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--ink);
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+a { color: var(--blue); }
+
+header { border-bottom: 1.5px solid var(--ink); padding: 56px 0 26px; }
+.eyebrow { font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.24; letter-spacing: -0.025em; margin-bottom: 16px; }
+header p { font-size: 16px; color: var(--ink2); font-weight: 300; max-width: 60ch; }
+
+.list { display: flex; flex-direction: column; gap: 0; margin: 0 0 70px; }
+.item {
+  display: grid; grid-template-columns: 92px 1fr 118px; gap: 26px; align-items: start;
+  padding: 30px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+  transition: background 0.2s;
+}
+.item:hover { background: var(--paper); }
+.swatches { display: flex; height: 46px; border: 1px solid var(--line); overflow: hidden; }
+.swatches i { flex: 1; }
+.item h2 { font-size: 21px; letter-spacing: -0.015em; margin-bottom: 6px; }
+.item h2 span { font-size: 12px; color: var(--gray); font-weight: 400; letter-spacing: 0.06em; margin-left: 9px; }
+.item p { font-size: 14.5px; color: var(--ink2); font-weight: 300; max-width: 58ch; }
+.item .bands { font-size: 12.5px; color: var(--gray); margin-top: 10px; }
+.go { font-size: 13px; font-weight: 700; color: var(--blue); text-align: right; padding-top: 4px; }
+
+.note { background: var(--cream2); padding: 30px 0; }
+.note-in { font-size: 14px; color: var(--ink2); max-width: 72ch; }
+.note-in b { color: var(--ink); }
+footer { padding: 34px 0 70px; font-size: 12.5px; color: var(--gray); }
+
+@media (max-width: 720px) {
+  .item { grid-template-columns: 1fr; gap: 12px; }
+  .go { text-align: left; }
+  .swatches { max-width: 200px; }
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="eyebrow">KOREIT · Design Options</div>
+  <h1>허브 페이지 디자인 시안 4종</h1>
+  <p>WordPress.com 테마 후보에서 뽑은 방향을 실제 페이지로 만든 것입니다. 내용은 모두 동일하고 디자인만 다릅니다. 네 시안 모두 스크롤할 때 섹션마다 배경 톤이 바뀝니다.</p>
+</div></header>
+
+<div class="wrap"><div class="list">
+
+  <a class="item" href="a-portia.html">
+    <div class="swatches"><i style="background:#0C2058"></i><i style="background:#F3EDE2"></i><i style="background:#E7DCCA"></i><i style="background:#12308A"></i></div>
+    <div>
+      <h2>A · 자문사 정론지<span>Portia 계열</span></h2>
+      <p>크림 바탕에 네이비 세리프. 카드 대신 표처럼 정렬된 목록이라 사례가 늘어나도 흐트러지지 않습니다. 가장 보수적이고 가장 공문서에 가까운 톤.</p>
+      <div class="bands">네이비 정보바 → 크림 → 화이트 지표 → 탠 → 네이비 → 잉크</div>
+    </div>
+    <div class="go">열기 →</div>
+  </a>
+
+  <a class="item" href="b-yuga.html">
+    <div class="swatches"><i style="background:#F7F3EA"></i><i style="background:#103B3C"></i><i style="background:#EDE7DA"></i><i style="background:#1B4FD8"></i></div>
+    <div>
+      <h2>B · 건축 스튜디오<span>Yuga 계열</span></h2>
+      <p>딥틸을 기준색으로 쓰고 히어로에 큰 문장 하나를 던집니다. 사례 카드는 사진 자리에 색면과 수치를 넣어, 사진이 준비되면 그대로 교체할 수 있는 구조.</p>
+      <div class="bands">크림 → 딥틸 지표 → 크림(진하게) → 딥틸</div>
+    </div>
+    <div class="go">열기 →</div>
+  </a>
+
+  <a class="item" href="c-stijl.html">
+    <div class="swatches"><i style="background:#F2EFE8"></i><i style="background:#1B4FD8"></i><i style="background:#E4DFD3"></i><i style="background:#0D7A5F"></i></div>
+    <div>
+      <h2>C · 모듈러 그리드<span>Stijl 계열</span></h2>
+      <p>굵은 검정 룰선으로 화면을 나누고 섹션마다 원색을 꽉 채웁니다. 섹션 구분이 가장 강한 안. 사례 카드도 테두리와 그림자로 물리적인 카드처럼 보입니다.</p>
+      <div class="bands">페이퍼 → 블루 지표 → 페이퍼(진하게) → 그린 → 잉크</div>
+    </div>
+    <div class="go">열기 →</div>
+  </a>
+
+  <a class="item" href="d-launchit.html">
+    <div class="swatches"><i style="background:#0B1017"></i><i style="background:#131B25"></i><i style="background:#2B62FF"></i><i style="background:#F4EFE6"></i></div>
+    <div>
+      <h2>D · 다크 브리핑<span>Launchit 계열</span></h2>
+      <p>전체를 어둡게 깔고 마감 밴드에서 한 번 크림으로 뒤집습니다. 지표는 칩으로 히어로에 붙였습니다. 발표 화면·투자 브리핑에 잘 맞는 톤.</p>
+      <div class="bands">다크 → 다크(한 단계 밝게) → 크림 반전 → 다크</div>
+    </div>
+    <div class="go">열기 →</div>
+  </a>
+
+  <a class="item" href="../index.html">
+    <div class="swatches"><i style="background:#F4EFE6"></i><i style="background:#0E1620"></i><i style="background:#EAE3D6"></i><i style="background:#1B4FD8"></i></div>
+    <div>
+      <h2>현행<span>색 밴드 적용본</span></h2>
+      <p>지금 운영 중인 허브에 섹션 색 밴드만 적용한 버전. 비교 기준으로 함께 보세요.</p>
+      <div class="bands">크림 → 잉크 지표 → 크림(진하게) → 잉크</div>
+    </div>
+    <div class="go">열기 →</div>
+  </a>
+
+</div></div>
+
+<div class="note"><div class="wrap note-in">
+  <b>참고</b> — 네 시안 모두 사례 데이터(3개월 / 603억), 링크, 면책 문구는 현행과 동일합니다.
+  A안은 제목에 Noto Serif KR을 쓰므로 웹폰트가 로드돼야 의도한 세리프로 보입니다.
+  D안은 로고를 CSS 필터로 흰색 처리했으니, 채택 시 화이트 버전 로고 파일로 교체하는 편이 안전합니다.
+</div></div>
+
+<footer><div class="wrap">한국토지신탁 (KOREIT) · 내부 검토용 시안</div></footer>
+
+</body>
+</html>

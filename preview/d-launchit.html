@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D · 다크 브리핑 | 한국토지신탁 도시정비 BP 사례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0B1017;
+  --bg2: #131B25;
+  --surface: #1A2430;
+  --text: #EDEAE3;
+  --text2: #A3ADB8;
+  --gray: #6E7885;
+  --cream: #F4EFE6;
+  --line: #26313E;
+  --blue: #2B62FF;
+  --blue-soft: #7FA0FF;
+  --green: #17A47D;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text);
+  line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 44px; }
+a { color: inherit; }
+
+/* 1. 헤더 — 최심부 다크 */
+header { background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.header-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; padding-bottom: 18px; }
+.logo img { height: 26px; display: block; filter: brightness(0) invert(1) opacity(0.92); }
+.btn {
+  background: var(--blue); color: #fff; text-decoration: none;
+  font-size: 13.5px; font-weight: 500; padding: 11px 22px; border-radius: 6px; white-space: nowrap;
+}
+.btn:hover { background: #1B4FD8; }
+
+/* 2. 히어로 — 다크 */
+.hero { background: var(--bg); padding: 88px 0 70px; position: relative; overflow: hidden; }
+.hero::after {
+  content: ""; position: absolute; right: -180px; top: -140px; width: 620px; height: 620px;
+  background: radial-gradient(circle, rgba(43,98,255,0.20) 0%, rgba(43,98,255,0) 68%);
+  pointer-events: none;
+}
+.hero-in { position: relative; z-index: 1; }
+.eyebrow { font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-soft); font-weight: 700; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(34px, 5vw, 62px); font-weight: 700; line-height: 1.16; letter-spacing: -0.035em; margin-bottom: 24px; max-width: 18ch; }
+.hero p { font-size: 17px; color: var(--text2); font-weight: 300; max-width: 54ch; }
+.chips { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 38px; }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; }
+.chip .n { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--blue-soft); }
+.chip .n small { font-size: 14px; font-weight: 500; }
+.chip .l { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+/* 3. 사례 — 한 단계 밝은 다크 */
+.cases { background: var(--bg2); padding: 76px 0 84px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+.sec-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.sec-head span { font-size: 12.5px; color: var(--gray); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.card {
+  text-decoration: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.card-fig { padding: 26px 28px 24px; border-bottom: 1px solid var(--line); position: relative; }
+.card-fig::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.card-top { display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); font-weight: 700; margin-bottom: 18px; }
+.card-n { font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--accent-soft); }
+.card-n small { font-size: 21px; font-weight: 500; margin-left: 2px; }
+.card-nl { font-size: 12.5px; color: var(--text2); margin-top: 9px; }
+.card-body { padding: 24px 28px 26px; flex: 1; display: flex; flex-direction: column; }
+.card-body h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+.card-body p { font-size: 14.5px; color: var(--text2); font-weight: 300; flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--gray); }
+.card-foot b { color: var(--text); font-size: 13.5px; font-weight: 500; }
+.card.soon { background: transparent; border-style: dashed; align-items: center; justify-content: center; text-align: center; padding: 54px 28px; min-height: 240px; }
+.card.soon:hover { transform: none; border-color: var(--gray); }
+.card.soon h3 { font-size: 17px; font-weight: 500; color: var(--text2); margin-bottom: 8px; }
+.card.soon p { font-size: 13px; color: var(--gray); max-width: 26ch; flex: 0; }
+
+/* 4. 마감 — 크림 반전 (다크 페이지의 유일한 밝은 밴드) */
+.closing { background: var(--cream); color: #0E1620; }
+.closing-in { padding-top: 58px; padding-bottom: 58px; display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+.closing p { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; max-width: 34ch; }
+.closing a { background: #0E1620; color: var(--cream); text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 14px 26px; border-radius: 6px; white-space: nowrap; }
+.closing a:hover { background: var(--blue); color: #fff; }
+
+/* 5. 푸터 — 최심부 다크 */
+footer { background: var(--bg); color: var(--gray); font-size: 12.5px; }
+.footer-in { padding-top: 48px; padding-bottom: 48px; display: flex; justify-content: space-between; gap: 44px; flex-wrap: wrap; }
+footer .brand { color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+footer p { max-width: 56ch; line-height: 1.75; margin-top: 12px; }
+footer a { color: var(--text2); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 56px 0 48px; }
+  .cases { padding: 52px 0 62px; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap header-in">
+  <a class="logo" href="/"><img src="koreit-logo.png" alt="한국토지신탁" width="190" height="34"></a>
+  <a class="btn" href="https://www.koreit.co.kr" target="_blank" rel="noopener">사업 문의</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-in">
+  <div class="eyebrow">KOREIT · Case Studies</div>
+  <h1>신탁이 만든 차이,<br>사례로 증명합니다.</h1>
+  <p>각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지, 실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
+  <div class="chips">
+    <div class="chip"><div class="n">2</div><div class="l">등록된 사례</div></div>
+    <div class="chip"><div class="n">100<small>%</small></div><div class="l">실측 데이터 기반</div></div>
+    <div class="chip"><div class="n">2,267<small>세대</small></div><div class="l">용운주공 준공 규모</div></div>
+  </div>
+</div></section>
+
+<section class="cases"><div class="wrap">
+  <div class="sec-head"><h2>Case Studies</h2><span>2개 사례</span></div>
+  <div class="grid">
+
+    <a class="card" href="https://koreit-case.github.io/jangmi/" style="--accent:#2B62FF; --accent-soft:#7FA0FF">
+      <div class="card-fig">
+        <div class="card-top"><span>01</span><span>여의도 · 재건축</span></div>
+        <div class="card-n">3<small>개월</small></div>
+        <div class="card-nl">일조권 집중 검토 기간</div>
+      </div>
+      <div class="card-body">
+        <h3>여의도 장미 아파트</h3>
+        <p>3번의 사업불가 판정을 받은 사업. 일조권을 설계 이전에 3개월간 치열하게 검토해 돌파구를 찾았습니다.</p>
+        <div class="card-foot"><span>일조권 · 사업성 검토</span><b>자세히 보기 →</b></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://koreit-case.github.io/yongwoon/" style="--accent:#17A47D; --accent-soft:#5FD4B0">
+      <div class="card-fig">
+        <div class="card-top"><span>02</span><span>대전 · 재건축</span></div>
+        <div class="card-n">603<small>억</small></div>
+        <div class="card-nl">총 이익 개선 (조합 대비)</div>
+      </div>
+      <div class="card-body">
+        <h3>대전 용운주공</h3>
+        <p>수익성 부족으로 정체됐던 재건축. 조합에서 신탁으로 전환한 후 수입 증가와 비용 절감을 동시에 실현했습니다.</p>
+        <div class="card-foot"><span>신탁전환 · 수익성 개선</span><b>자세히 보기 →</b></div>
+      </div>
+    </a>
+
+    <div class="card soon">
+      <h3>사례는 계속 추가됩니다</h3>
+      <p>새 BP 사례가 준비되는 대로 이곳에 등록됩니다.</p>
+    </div>
+
+  </div>
+</div></section>
+
+<section class="closing"><div class="wrap closing-in">
+  <p>우리 사업지에는 어떻게 적용되는지, 별도로 검토해 드립니다.</p>
+  <a href="https://www.koreit.co.kr" target="_blank" rel="noopener">사업 문의</a>
+</div></section>
+
+<footer><div class="wrap footer-in">
+  <div>
+    <div class="brand">한국토지신탁 (KOREIT)</div>
+    <div style="font-size:11.5px; color:#4E5866;">Korea Real Estate Investment and Trust</div>
+    <p>본 자료는 한국토지신탁(주)의 자산이므로 무단 배포 및 전용을 금합니다. 상기 수치는 특정 사업 사례 기준이며 모든 사업에 동일하게 적용되지 않을 수 있습니다.</p>
+  </div>
+  <div><a href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a></div>
+</div></footer>
+
+</body>
+</html>

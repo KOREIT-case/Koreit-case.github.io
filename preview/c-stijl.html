@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C · 모듈러 그리드 | 한국토지신탁 도시정비 BP 사례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E1620;
+  --ink2: #3A4550;
+  --gray: #6F7883;
+  --paper: #F2EFE8;
+  --paper2: #E4DFD3;
+  --white: #FCFBF8;
+  --blue: #1B4FD8;
+  --green: #0D7A5F;
+  --amber: #B4761F;
+  --rule: 3px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--paper); color: var(--ink);
+  line-height: 1.62; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+a { color: inherit; }
+.label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* 1. 헤더 — 페이퍼 + 두꺼운 룰 */
+header { background: var(--paper); border-bottom: var(--rule) solid var(--ink); }
+.header-in { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
+.logo img { height: 28px; display: block; }
+.header-in .label { color: var(--ink); }
+
+/* 2. 히어로 — 페이퍼, 모듈 분할 */
+.hero { background: var(--paper); border-bottom: var(--rule) solid var(--ink); }
+.hero-in { display: grid; grid-template-columns: 2fr 1fr; }
+.hero-l { padding: 56px 44px 52px 0; border-right: 1px solid var(--ink); }
+.hero-r { padding: 56px 0 52px 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+.hero h1 { font-size: clamp(34px, 5vw, 62px); font-weight: 900; line-height: 1.14; letter-spacing: -0.04em; margin-top: 20px; }
+.hero h1 mark { background: var(--blue); color: var(--white); padding: 0 10px; }
+.hero-r p { font-size: 14.5px; color: var(--ink2); }
+.hero-r .label { color: var(--gray); display: block; margin-bottom: 10px; }
+
+/* 3. 지표 — 블루 밴드 (꽉 찬 원색) */
+.metrics { background: var(--blue); color: var(--white); border-bottom: var(--rule) solid var(--ink); }
+.metrics-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+.metric { padding: 32px 30px 32px 0; border-right: 1px solid rgba(255,255,255,0.28); }
+.metric:not(:first-child) { padding-left: 30px; }
+.metric:last-child { border-right: 0; }
+.metric .n { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+.metric .n small { font-size: 20px; font-weight: 700; }
+.metric .l { font-size: 12px; color: rgba(255,255,255,0.82); margin-top: 8px; }
+
+/* 4. 사례 — 페이퍼2, 모듈 카드 */
+.cases { background: var(--paper2); border-bottom: var(--rule) solid var(--ink); padding: 0 0 54px; }
+.cases-head { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--ink); margin-bottom: 34px; }
+.cases-head h2 { font-size: 17px; font-weight: 900; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.case { text-decoration: none; border: var(--rule) solid var(--ink); background: var(--white); display: flex; flex-direction: column; transition: transform 0.2s; }
+.case:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.case-fig { background: var(--accent); color: var(--white); padding: 24px 26px 26px; border-bottom: var(--rule) solid var(--ink); }
+.case-top { display: flex; justify-content: space-between; margin-bottom: 26px; }
+.case-top .label { color: rgba(255,255,255,0.88); }
+.case-n { font-size: 62px; font-weight: 900; line-height: 0.94; letter-spacing: -0.05em; }
+.case-n small { font-size: 24px; font-weight: 700; margin-left: 2px; }
+.case-nl { font-size: 12.5px; color: rgba(255,255,255,0.86); margin-top: 9px; }
+.case-body { padding: 24px 26px 26px; flex: 1; display: flex; flex-direction: column; }
+.case-body h3 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+.case-body p { font-size: 14px; color: var(--ink2); flex: 1; }
+.case-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--ink); }
+.case-foot .label { color: var(--gray); }
+.case-foot b { font-size: 13.5px; font-weight: 700; }
+.case.soon { background: transparent; border-style: dashed; align-items: center; justify-content: center; text-align: center; padding: 54px 28px; min-height: 240px; }
+.case.soon:hover { transform: none; box-shadow: none; }
+.case.soon h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.case.soon p { font-size: 13px; color: var(--gray); max-width: 26ch; flex: 0; }
+
+/* 5. 마감 — 그린 밴드 */
+.closing { background: var(--green); color: var(--white); border-bottom: var(--rule) solid var(--ink); }
+.closing-in { padding-top: 44px; padding-bottom: 44px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+.closing p { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; max-width: 36ch; }
+.closing a { background: var(--white); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700; padding: 14px 26px; border: var(--rule) solid var(--ink); white-space: nowrap; }
+.closing a:hover { background: var(--amber); color: var(--white); }
+
+/* 6. 푸터 — 잉크 */
+footer { background: var(--ink); color: rgba(255,255,255,0.52); font-size: 12px; }
+.footer-in { padding-top: 42px; padding-bottom: 42px; display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+footer .brand { color: #fff; font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+footer p { max-width: 56ch; line-height: 1.72; margin-top: 12px; }
+footer a { color: rgba(255,255,255,0.82); text-decoration: none; }
+
+@media (max-width: 900px) {
+  :root { --rule: 2px; }
+  .wrap { padding: 0 18px; }
+  .hero-in { grid-template-columns: 1fr; }
+  .hero-l { padding: 40px 0 30px; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .hero-r { padding: 26px 0 40px; }
+  .metrics-in { grid-template-columns: 1fr; }
+  .metric { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.28); padding: 22px 0; }
+  .metric:not(:first-child) { padding-left: 0; }
+  .metric:last-child { border-bottom: 0; }
+  .grid { grid-template-columns: 1fr; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap header-in">
+  <a class="logo" href="/"><img src="koreit-logo.png" alt="한국토지신탁" width="190" height="34"></a>
+  <span class="label">도시정비 우수사례</span>
+</div></header>
+
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-l">
+    <span class="label" style="color:var(--blue)">KOREIT / Case Studies</span>
+    <h1>신탁이 만든 차이,<br><mark>사례로</mark> 증명합니다.</h1>
+  </div>
+  <div class="hero-r">
+    <div>
+      <span class="label">개요</span>
+      <p>각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지, 실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
+    </div>
+    <div>
+      <span class="label">기준일</span>
+      <p class="mono">2026 / 08</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="metrics"><div class="wrap metrics-in">
+  <div class="metric"><div class="n">2</div><div class="l">등록된 사례</div></div>
+  <div class="metric"><div class="n">100<small>%</small></div><div class="l">실측 데이터 기반</div></div>
+  <div class="metric"><div class="n">2,267<small>세대</small></div><div class="l">용운주공 준공 규모</div></div>
+</div></section>
+
+<section class="cases"><div class="wrap">
+  <div class="cases-head"><h2>Case Studies</h2><span class="label">2개 사례</span></div>
+  <div class="grid">
+
+    <a class="case" href="https://koreit-case.github.io/jangmi/" style="--accent:#1B4FD8">
+      <div class="case-fig">
+        <div class="case-top"><span class="label">01</span><span class="label">여의도 · 재건축</span></div>
+        <div class="case-n">3<small>개월</small></div>
+        <div class="case-nl">일조권 집중 검토 기간</div>
+      </div>
+      <div class="case-body">
+        <h3>여의도 장미 아파트</h3>
+        <p>3번의 사업불가 판정을 받은 사업. 일조권을 설계 이전에 3개월간 치열하게 검토해 돌파구를 찾았습니다.</p>
+        <div class="case-foot"><span class="label">일조권 · 사업성 검토</span><b>→</b></div>
+      </div>
+    </a>
+
+    <a class="case" href="https://koreit-case.github.io/yongwoon/" style="--accent:#0D7A5F">
+      <div class="case-fig">
+        <div class="case-top"><span class="label">02</span><span class="label">대전 · 재건축</span></div>
+        <div class="case-n">603<small>억</small></div>
+        <div class="case-nl">총 이익 개선 (조합 대비)</div>
+      </div>
+      <div class="case-body">
+        <h3>대전 용운주공</h3>
+        <p>수익성 부족으로 정체됐던 재건축. 조합에서 신탁으로 전환한 후 수입 증가와 비용 절감을 동시에 실현했습니다.</p>
+        <div class="case-foot"><span class="label">신탁전환 · 수익성 개선</span><b>→</b></div>
+      </div>
+    </a>
+
+    <div class="case soon">
+      <h3>사례는 계속 추가됩니다</h3>
+      <p>새 BP 사례가 준비되는 대로 이곳에 등록됩니다.</p>
+    </div>
+
+  </div>
+</div></section>
+
+<section class="closing"><div class="wrap closing-in">
+  <p>우리 사업지에는 어떻게 적용되는지, 별도로 검토해 드립니다.</p>
+  <a href="https://www.koreit.co.kr" target="_blank" rel="noopener">사업 문의</a>
+</div></section>
+
+<footer><div class="wrap footer-in">
+  <div>
+    <div class="brand">한국토지신탁 (KOREIT)</div>
+    <div style="font-size:11.5px; color:rgba(255,255,255,0.42);">Korea Real Estate Investment and Trust</div>
+    <p>본 자료는 한국토지신탁(주)의 자산이므로 무단 배포 및 전용을 금합니다. 상기 수치는 특정 사업 사례 기준이며 모든 사업에 동일하게 적용되지 않을 수 있습니다.</p>
+  </div>
+  <div><a href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a></div>
+</div></footer>
+
+</body>
+</html>
