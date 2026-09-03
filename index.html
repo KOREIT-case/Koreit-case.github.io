@@ -6,11 +6,12 @@
 <title>한국토지신탁 도시정비 BP 사례</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Noto+Serif+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #0E1620;
   --ink2: #26333F;
+  --body: #5E6873;
   --cream: #F4EFE6;
   --cream2: #EAE3D6;
   --paper: #FBF8F2;
@@ -20,6 +21,10 @@
   --amber: #B4761F;
   --gray: #77808B;
   --line: #E1D9CB;
+  --line2: #D6CCBA;
+  /* 한글 제목은 Noto Serif KR, 숫자·영문 표시는 Instrument Serif */
+  --display: 'Noto Serif KR', serif;
+  --figure: 'Instrument Serif', 'Noto Serif KR', serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -31,8 +36,10 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
 }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
-.serif { font-family: 'Fraunces', serif; }
 
 /* ── HEADER ── */
 header {
@@ -44,152 +51,201 @@ header {
   max-width: 1180px; margin: 0 auto; padding: 0 48px;
   height: 66px; display: flex; align-items: center; justify-content: space-between;
 }
-.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-.logo-mark {
-  width: 34px; height: 34px; background: var(--ink);
-  border-radius: 8px; display: flex; align-items: center; justify-content: center;
-}
-.logo-mark span { color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: -0.5px; }
-.logo-name { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
-.logo-sub { font-size: 11px; color: var(--gray); font-weight: 400; }
+.logo { display: block; }
 .logo-img { height: 30px; width: auto; display: block; }
 .header-tag {
-  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 11px; letter-spacing: 0.14em;
   color: var(--gray); font-weight: 700;
 }
 
 /* ── HERO ── */
-.hero { position: relative; padding: 120px 0 84px; }
-.hero-watermark {
-  position: absolute; right: -20px; top: 40px; z-index: 0;
-  font-family: 'DM Serif Display', serif; font-size: 380px; line-height: 0.8;
-  color: var(--cream2); opacity: 0.55; pointer-events: none; user-select: none;
-  letter-spacing: -0.04em;
+.hero { padding: 104px 0 92px; }
+.hero-in {
+  display: grid; grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 72px; align-items: start;
 }
-.hero-in { position: relative; z-index: 1; }
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; gap: 10px;
   font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--blue); font-weight: 700; margin-bottom: 30px;
 }
 .eyebrow::before { content: ""; width: 28px; height: 1.5px; background: var(--blue); }
 .hero h1 {
-  font-family: 'Fraunces', serif; font-weight: 600;
-  font-size: clamp(46px, 7vw, 92px); line-height: 1.04;
-  letter-spacing: -0.02em; color: var(--ink); margin-bottom: 30px;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(32px, 4.6vw, 60px); line-height: 1.22;
+  letter-spacing: -0.035em; margin-bottom: 30px;
 }
-.hero h1 .accent {
-  font-family: 'DM Serif Display', serif; font-weight: 400; font-style: italic;
-  color: var(--blue);
-}
+.hero h1 .accent { color: var(--blue); }
 .hero-sub {
-  font-size: 18px; line-height: 1.75; color: var(--ink2);
-  max-width: 600px; font-weight: 300;
+  font-size: 17px; line-height: 1.9; color: var(--ink2);
+  max-width: 560px; font-weight: 300;
 }
-.hero-meta {
-  margin-top: 56px; display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-end;
+.hero-meta { margin-top: 58px; display: flex; gap: 52px; flex-wrap: wrap; align-items: flex-end; }
+.hm-num { font-family: var(--figure); font-size: 54px; line-height: 1; color: var(--ink); }
+.hm-num small { font-size: 26px; }
+.hm-label { font-size: 12px; color: var(--gray); letter-spacing: 0.06em; margin-top: 10px; }
+.hm-divider { width: 1px; height: 48px; background: var(--line); }
+
+/* ── HERO INDEX (사례 바로가기) ── */
+.hero-index { border-top: 1.5px solid var(--ink); padding-top: 16px; }
+.idx-label {
+  font-size: 11px; letter-spacing: 0.18em; font-weight: 700;
+  color: var(--gray); margin-bottom: 4px;
 }
-.hm-num { font-family: 'DM Serif Display', serif; font-size: 46px; line-height: 1; color: var(--ink); }
-.hm-label { font-size: 12px; color: var(--gray); letter-spacing: 0.06em; margin-top: 8px; }
-.hm-divider { width: 1px; height: 46px; background: var(--line); }
+.idx-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 0; border-bottom: 1px solid var(--line);
+  color: var(--ink); transition: color 0.25s;
+}
+.idx-row:hover { color: var(--blue); }
+.idx-row-l { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.idx-no { font-family: var(--figure); font-size: 15px; color: var(--gray); }
+.idx-name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.idx-row svg { flex: none; transition: transform 0.25s; }
+.idx-row:hover svg { transform: translate(2px, -2px); }
+.idx-row.soon { color: var(--gray); border-bottom: none; }
+.idx-row.soon .idx-name { font-weight: 400; }
 
 /* ── SECTION LABEL ── */
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between;
-  padding: 0 0 34px; border-bottom: 1.5px solid var(--ink);
-  margin-bottom: 48px;
+  padding: 0 0 28px; border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 44px;
 }
-.sec-head h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
+.sec-head h2 { font-family: var(--figure); font-weight: 400; font-size: 36px; letter-spacing: -0.01em; }
 .sec-head .count { font-size: 13px; color: var(--gray); letter-spacing: 0.08em; }
 
 /* ── CASES ── */
-.cases { padding: 20px 0 110px; }
-.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.cases { padding: 0 0 104px; }
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
 
 .case-card {
-  position: relative; display: flex; flex-direction: column;
+  display: flex; flex-direction: column; min-height: 412px;
   background: var(--paper);
   border: 1px solid var(--line); border-radius: 20px;
-  overflow: hidden; text-decoration: none; color: inherit;
+  overflow: hidden; color: inherit;
   transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s, border-color 0.35s;
-  min-height: 340px;
 }
 .case-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 28px 60px -20px rgba(14,22,32,0.28);
   border-color: transparent;
+  color: inherit;
 }
 /* colored top panel */
 .c-panel {
-  position: relative; padding: 30px 32px 26px;
+  position: relative; padding: 30px 32px;
   background: var(--accent); color: #fff; overflow: hidden;
 }
 .c-panel::after {
-  content: ""; position: absolute; right: -40px; bottom: -70px;
+  content: ""; position: absolute; right: -40px; bottom: -74px;
   width: 200px; height: 200px; border-radius: 50%;
   background: rgba(255,255,255,0.08);
 }
-.c-index {
-  font-family: 'DM Serif Display', serif; font-size: 15px;
-  color: rgba(255,255,255,0.7); letter-spacing: 0.05em;
-}
-.c-loc {
-  position: absolute; top: 30px; right: 32px;
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(255,255,255,0.85); font-weight: 700;
-}
+.c-panel > * { position: relative; z-index: 1; }
+.c-panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.c-index { font-family: var(--figure); font-size: 16px; color: rgba(255,255,255,0.72); letter-spacing: 0.05em; }
+.c-loc { font-size: 11px; letter-spacing: 0.12em; color: rgba(255,255,255,0.88); font-weight: 700; }
 .c-bignum {
-  font-family: 'DM Serif Display', serif; font-size: 60px; line-height: 1;
-  margin-top: 18px; letter-spacing: -0.01em; position: relative; z-index: 1;
+  font-family: var(--figure); font-size: 68px; line-height: 1;
+  margin-top: 22px; letter-spacing: -0.015em;
 }
-.c-bignum small { font-size: 26px; margin-left: 2px; }
-.c-bignum-label { font-size: 12.5px; color: rgba(255,255,255,0.82); margin-top: 6px; position: relative; z-index: 1; }
+.c-bignum small { font-family: 'Noto Sans KR', sans-serif; font-size: 24px; font-weight: 400; margin-left: 5px; }
+.c-bignum-label { font-size: 12.5px; color: rgba(255,255,255,0.82); margin-top: 8px; }
 /* body */
-.c-body { padding: 26px 32px 30px; display: flex; flex-direction: column; flex: 1; }
-.c-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 25px; letter-spacing: -0.01em; margin-bottom: 12px; }
-.c-desc { font-size: 14.5px; color: var(--gray); line-height: 1.7; flex: 1; }
+.c-body { display: flex; flex-direction: column; flex: 1; gap: 14px; padding: 26px 32px 28px; }
+.c-title { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -0.03em; }
+.c-desc { font-size: 14.5px; color: var(--body); line-height: 1.75; flex: 1; }
+.c-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.c-tag {
+  font-size: 11.5px; color: var(--ink2);
+  border: 1px solid var(--line); background: var(--cream);
+  border-radius: 999px; padding: 5px 12px;
+}
 .c-foot {
   display: flex; align-items: center; justify-content: space-between;
-  margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line);
+  padding-top: 20px; border-top: 1px solid var(--line);
 }
-.c-cta { font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.c-cta { font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .c-arrow {
-  width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink);
-  display: flex; align-items: center; justify-content: center; font-size: 15px;
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--ink); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
   transition: background 0.3s, color 0.3s, transform 0.3s;
 }
 .case-card:hover .c-arrow { background: var(--ink); color: #fff; transform: rotate(-45deg); }
-.c-tags { font-size: 11.5px; color: var(--gray); letter-spacing: 0.04em; }
 
-/* soon card */
-.case-card.soon {
-  background: transparent; border: 1.5px dashed var(--line);
-  align-items: center; justify-content: center; text-align: center;
-  min-height: 340px; padding: 40px;
+/* 다음 사례 자리표시 (2열 전체 폭) */
+.case-soon {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  padding: 34px 40px; border: 1.5px dashed var(--line); border-radius: 20px;
 }
-.case-card.soon:hover { transform: none; box-shadow: none; border-color: var(--gray); }
-.soon-plus { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--line); margin-bottom: 10px; }
-.soon-t { font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; margin-bottom: 8px; color: var(--ink2); }
-.soon-d { font-size: 13px; color: var(--gray); max-width: 240px; }
+.soon-l { display: flex; align-items: center; gap: 20px; }
+.soon-mark {
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  border: 1.5px dashed var(--line2);
+  display: flex; align-items: center; justify-content: center;
+}
+.soon-t { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.03em; color: var(--ink2); }
+.soon-d { font-size: 13px; color: var(--gray); margin-top: 3px; }
+.soon-tag { font-size: 11px; letter-spacing: 0.16em; font-weight: 700; color: var(--gray); }
 
 /* ── FOOTER ── */
-footer { background: var(--ink); color: rgba(255,255,255,0.55); }
+footer { background: var(--ink); color: rgba(255,255,255,0.62); }
 .footer-in {
-  max-width: 1180px; margin: 0 auto; padding: 52px 48px;
-  display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; font-size: 12px;
+  max-width: 1180px; margin: 0 auto; padding: 54px 48px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 48px; flex-wrap: wrap; font-size: 12px;
 }
-footer .f-brand { font-family: 'Fraunces', serif; font-weight: 600; color: #fff; font-size: 17px; margin-bottom: 6px; }
-footer p { margin-bottom: 5px; max-width: 560px; line-height: 1.7; }
-footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+.f-brand { font-family: var(--display); font-weight: 600; color: #fff; font-size: 17px; letter-spacing: -0.02em; }
+.f-brand-en { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.02em; margin: 6px 0 16px; }
+footer p { max-width: 560px; line-height: 1.8; }
+.f-link {
+  white-space: nowrap; color: rgba(255,255,255,0.82);
+  border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 2px;
+}
+.f-link:hover { color: #fff; }
 
+@media (max-width: 1080px) {
+  .hero-in { grid-template-columns: 1fr; gap: 0; }
+  .hero-index { display: none; }
+}
 @media (max-width: 860px) {
   .wrap, .header-in { padding-left: 24px; padding-right: 24px; }
+  .header-in { height: 60px; }
   .footer-in { padding: 40px 24px; }
-  .hero { padding: 72px 0 56px; }
-  .hero-watermark { font-size: 200px; top: 20px; right: -10px; }
-  .hero-meta { gap: 32px; }
-  .case-grid { grid-template-columns: 1fr; gap: 22px; }
-  .sec-head h2 { font-size: 22px; }
+  .hero { padding: 52px 0 44px; }
+  .hero h1 { line-height: 1.34; margin-bottom: 20px; }
+  .hero-sub { font-size: 15px; line-height: 1.85; }
+  .hero-meta { margin-top: 36px; gap: 30px; }
+  .hm-num { font-size: 40px; }
+  .hm-num small { font-size: 20px; }
+  .cases { padding-bottom: 56px; }
+  .sec-head { padding-bottom: 18px; margin-bottom: 26px; }
+  .sec-head h2 { font-size: 26px; }
+  .case-grid { grid-template-columns: 1fr; gap: 20px; }
+  .case-card { min-height: 0; border-radius: 18px; }
+  .c-panel { padding: 24px 24px 26px; }
+  .c-bignum { font-size: 54px; margin-top: 16px; }
+  .c-bignum small { font-size: 20px; }
+  .c-body { padding: 22px 24px 24px; gap: 12px; }
+  .c-title { font-size: 21px; }
+  .c-desc { font-size: 14px; }
+  .c-cta { font-size: 14px; }
+  .c-arrow { width: 44px; height: 44px; }   /* 터치 타깃 */
+  .case-soon { padding: 24px; border-radius: 18px; }
+  .soon-l { gap: 16px; }
+  .soon-mark { width: 40px; height: 40px; }
+  .soon-t { font-size: 16px; }
+  .soon-tag { display: none; }
+  .f-link { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+  .case-card:hover { transform: none; }
+  .case-card:hover .c-arrow { transform: none; }
 }
 </style>
 </head>
@@ -205,22 +261,27 @@ footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
 </header>
 
 <section class="hero">
-  <div class="hero-watermark" aria-hidden="true">BP</div>
   <div class="wrap hero-in">
-    <div class="eyebrow">KOREIT · Case Studies</div>
-    <h1>신탁이 만든 차이,<br><span class="accent">사례로</span> 증명합니다.</h1>
-    <p class="hero-sub">각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지,<br>실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
-    <div class="hero-meta">
-      <div>
-        <div class="hm-num" id="count">2</div>
-        <div class="hm-label">등록된 사례</div>
-      </div>
-      <div class="hm-divider"></div>
-      <div>
-        <div class="hm-num">100<span style="font-size:24px">%</span></div>
-        <div class="hm-label">실측 데이터 기반</div>
+    <div>
+      <div class="eyebrow">KOREIT · Case Studies</div>
+      <h1>신탁이 만든 차이,<br><span class="accent">사례로</span> 증명합니다.</h1>
+      <p class="hero-sub">각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지, 실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
+      <div class="hero-meta">
+        <div>
+          <div class="hm-num" id="count">2</div>
+          <div class="hm-label">등록된 사례</div>
+        </div>
+        <div class="hm-divider"></div>
+        <div>
+          <div class="hm-num">100<small>%</small></div>
+          <div class="hm-label">실측 데이터 기반</div>
+        </div>
       </div>
     </div>
+    <nav class="hero-index" aria-label="사례 바로가기">
+      <div class="idx-label">INDEX</div>
+      <div id="idx"></div>
+    </nav>
   </div>
 </section>
 
@@ -238,17 +299,16 @@ footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
   <div class="footer-in">
     <div>
       <div class="f-brand">한국토지신탁 (KOREIT)</div>
-      <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:14px; letter-spacing:0.02em;">Korea Real Estate Investment and Trust</div>
+      <div class="f-brand-en">Korea Real Estate Investment and Trust</div>
       <p>본 자료는 한국토지신탁(주)의 자산이므로 무단 배포 및 전용을 금합니다. 상기 수치는 특정 사업 사례 기준이며 모든 사업에 동일하게 적용되지 않을 수 있습니다.</p>
     </div>
-    <div style="white-space:nowrap;">
-      <a href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a>
-    </div>
+    <a class="f-link" href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a>
   </div>
 </footer>
 
 <script>
-// ── 사례 목록: 여기에 한 줄만 추가하면 카드가 자동 생성됩니다 ──
+// ── 사례 목록: 여기에 한 줄만 추가하면 카드·인덱스가 자동 생성됩니다 ──
+// tags 는 ' · ' 로 구분해 적으면 칩 하나씩으로 나뉩니다.
 const CASES = [
   {
     loc: "여의도 · 재건축",
@@ -271,40 +331,74 @@ const CASES = [
   // { loc:"...", title:"...", desc:"...", bignum:"...", bigLabel:"...", tags:"...", accent:"#...", url:"https://koreit-case.github.io/새사례/" },
 ];
 
+const ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+const ARROW_UR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+const PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3A997" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+const no = i => String(i + 1).padStart(2, '0');
 const grid = document.getElementById('grid');
+const idx = document.getElementById('idx');
+
 CASES.forEach((c, i) => {
+  const chips = c.tags.split('·').map(t => '<span class="c-tag">' + t.trim() + '</span>').join('');
   const a = document.createElement('a');
   a.className = 'case-card';
+  a.id = 'case-' + no(i);
   a.href = c.url;
   a.style.setProperty('--accent', c.accent);
   a.innerHTML = `
     <div class="c-panel">
-      <div class="c-index">${String(i + 1).padStart(2, '0')}</div>
-      <div class="c-loc">${c.loc}</div>
+      <div class="c-panel-top">
+        <span class="c-index">${no(i)}</span>
+        <span class="c-loc">${c.loc}</span>
+      </div>
       <div class="c-bignum">${c.bignum}</div>
       <div class="c-bignum-label">${c.bigLabel}</div>
     </div>
     <div class="c-body">
-      <div class="c-title">${c.title}</div>
-      <div class="c-desc">${c.desc}</div>
+      <h3 class="c-title">${c.title}</h3>
+      <p class="c-desc">${c.desc}</p>
+      <div class="c-tags">${chips}</div>
       <div class="c-foot">
         <span class="c-cta">사례 자세히 보기</span>
-        <span class="c-arrow">→</span>
+        <span class="c-arrow">${ARROW}</span>
       </div>
-      <div class="c-tags" style="margin-top:14px;">${c.tags}</div>
-    </div>
-  `;
+    </div>`;
   grid.appendChild(a);
+
+  const row = document.createElement('a');
+  row.className = 'idx-row';
+  row.href = '#case-' + no(i);
+  row.innerHTML = `
+    <span class="idx-row-l">
+      <span class="idx-no">${no(i)}</span>
+      <span class="idx-name">${c.title}</span>
+    </span>${ARROW_UR}`;
+  idx.appendChild(row);
 });
 
-// "다음 사례" 자리표시 카드
+// "다음 사례" 자리표시
 const soon = document.createElement('div');
-soon.className = 'case-card soon';
+soon.className = 'case-soon';
 soon.innerHTML = `
-  <div class="soon-plus">＋</div>
-  <div class="soon-t">사례는 계속 추가됩니다</div>
-  <div class="soon-d">새 BP 사례가 준비되는 대로 이곳에 등록됩니다.</div>`;
+  <div class="soon-l">
+    <span class="soon-mark">${PLUS}</span>
+    <div>
+      <div class="soon-t">사례는 계속 추가됩니다</div>
+      <div class="soon-d">새 BP 사례가 준비되는 대로 이곳에 등록됩니다.</div>
+    </div>
+  </div>
+  <span class="soon-tag">NEXT CASE</span>`;
 grid.appendChild(soon);
+
+const soonRow = document.createElement('div');
+soonRow.className = 'idx-row soon';
+soonRow.innerHTML = `
+  <span class="idx-row-l">
+    <span class="idx-no">${no(CASES.length)}</span>
+    <span class="idx-name">준비 중</span>
+  </span>`;
+idx.appendChild(soonRow);
 
 document.getElementById('count').textContent = CASES.length;
 document.getElementById('seccount').textContent = CASES.length + '개 사례';
