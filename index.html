@@ -3,357 +3,678 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>한국토지신탁 도시정비 BP 사례</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Noto+Serif+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<title>한국토지신탁 도시정비 우수사례</title>
 <style>
-:root {
-  --ink: #0E1620;
-  --ink2: #26333F;
-  --body: #5E6873;
-  --cream: #F4EFE6;
-  --cream2: #EAE3D6;
-  --paper: #FBF8F2;
-  --blue: #1B4FD8;
-  --blue-deep: #12308A;
-  --green: #0D7A5F;
-  --amber: #B4761F;
-  --gray: #77808B;
-  --line: #E1D9CB;
-  --line2: #D6CCBA;
-  /* 한글 제목은 Noto Serif KR, 숫자·영문 표시는 Instrument Serif */
-  --display: 'Noto Serif KR', serif;
-  --figure: 'Instrument Serif', 'Noto Serif KR', serif;
-}
+@font-face { font-family: 'KOAROO'; font-weight: 300; font-display: swap; src: url('fonts/KOAROO-Light.woff2') format('woff2'); }
+@font-face { font-family: 'KOAROO'; font-weight: 500; font-display: swap; src: url('fonts/KOAROO-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'KOAROO'; font-weight: 700; font-display: swap; src: url('fonts/KOAROO-Bold.woff2') format('woff2'); }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #224979;
+  --navy-deep: #0B192E;
+  --navy-90: #1A3A61;
+  --navy-60: #5B7BA4;
+  --navy-20: #D0DAE6;
+  --navy-10: #E9EEF4;
+  --green: #A7CD48;
+  --green-text: #5E7F1B;
+  --green-20: #E5F0C7;
+  --green-10: #F2F8E2;
+  --gold: #F4C97A;
+  --text: #3E3A39;
+  --text-2: #7A7876;
+  --text-3: #B5B3B0;
+  --border: #E6E8EB;
+  --bg: #F6F7F9;
+}
+
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Noto Sans KR', sans-serif;
-  background: var(--cream);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: 'KOAROO', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
   line-height: 1.65;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-a { color: var(--blue); text-decoration: none; }
-a:hover { color: var(--blue-deep); }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+strong, b { font-weight: 500; }
+a { color: inherit; text-decoration: none; }
 
-/* ── HEADER ── */
+/* SCROLL PROGRESS LINE */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--navy), var(--green));
+  z-index: 200; transition: width .08s linear;
+}
+
+/* CI DIVIDER */
+.ci-line { position: relative; height: 2px; background: var(--navy); }
+.ci-line::after { content: ''; position: absolute; right: 0; top: 0; height: 2px; width: 16%; background: var(--green); }
+
+/* STICKY HEADER */
 header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(244,239,230,0.82); backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--line);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 150;
+  height: 64px; padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(11, 25, 46, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
-.header-in {
-  max-width: 1180px; margin: 0 auto; padding: 0 48px;
-  height: 66px; display: flex; align-items: center; justify-content: space-between;
+header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: var(--border);
+  box-shadow: 0 4px 24px rgba(12, 28, 51, 0.06);
 }
-.logo { display: block; }
-.logo-img { height: 30px; width: auto; display: block; }
-.header-tag {
-  font-size: 11px; letter-spacing: 0.14em;
-  color: var(--gray); font-weight: 700;
+.logo { display: inline-flex; align-items: center; position: relative; height: 30px; }
+.logo img { height: 28px; width: auto; display: block; transition: opacity .25s ease; }
+.logo .logo-pos { position: absolute; left: 0; top: 1px; opacity: 0; }
+.logo .logo-neg { opacity: 1; }
+header.scrolled .logo .logo-pos { opacity: 1; }
+header.scrolled .logo .logo-neg { opacity: 0; }
+
+.header-right { display: flex; align-items: center; gap: 28px; }
+.header-badge {
+  font-size: 12px; font-weight: 500; letter-spacing: .06em;
+  color: var(--green); padding: 4px 12px; border-radius: 999px;
+  background: rgba(167, 205, 72, 0.14); border: 1px solid rgba(167, 205, 72, 0.35);
+  transition: all .3s ease;
+}
+header.scrolled .header-badge {
+  color: var(--navy); background: var(--navy-10); border-color: var(--navy-20);
+}
+.nav { display: flex; gap: 22px; padding-left: 22px; border-left: 1px solid rgba(255,255,255,.18); }
+header.scrolled .nav { border-left-color: var(--border); }
+.nav a {
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,.82);
+  padding: 20px 0; border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav a:hover { color: #FFFFFF; border-bottom-color: var(--green); }
+header.scrolled .nav a { color: var(--text-2); }
+header.scrolled .nav a:hover { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* =========================================================
+   ACT 1: CINEMATIC 2.5D PORTAL HERO
+   ========================================================= */
+.hero-stage {
+  position: relative;
+  min-height: 720px;
+  background: var(--navy-deep);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+.parallax-world {
+  position: absolute; inset: -4% -4%; pointer-events: none; overflow: hidden;
+}
+.p-layer {
+  position: absolute; inset: 0;
+  will-change: transform;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.p-layer img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 42%;
+  display: block; filter: saturate(0.86) brightness(0.72);
+}
+.layer-glow {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 50% 45% at 22% 35%, rgba(34, 73, 121, 0.48) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 38% at 82% 40%, rgba(167, 205, 72, 0.16) 0%, transparent 70%);
+  mix-blend-mode: screen;
+}
+.layer-behind-type {
+  z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: clamp(118px, 16vh, 170px);
+  text-align: center;
+  opacity: 0.24;
+}
+.giant-wordmark {
+  font-weight: 700;
+  font-size: clamp(46px, 8.2vw, 134px);
+  line-height: 0.92;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(208,218,230,0.3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
+.layer-vignette {
+  z-index: 4;
+  background:
+    linear-gradient(90deg, rgba(8, 19, 36, 0.90) 0%, rgba(8, 19, 36, 0.68) 46%, rgba(8, 19, 36, 0.62) 100%),
+    linear-gradient(180deg, rgba(8, 19, 36, 0.62) 0%, rgba(8, 19, 36, 0.22) 32%, rgba(8, 19, 36, 0.88) 92%, #0B192E 100%);
 }
 
-/* ── HERO ── */
-.hero { padding: 104px 0 92px; }
-.hero-in {
-  display: grid; grid-template-columns: minmax(0, 1fr) 296px;
-  gap: 72px; align-items: start;
+.hero-content {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 1180px; margin: 0 auto;
+  padding: clamp(128px, 16vh, 168px) 40px 36px;
+  display: flex; flex-direction: column; gap: 44px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 56px;
+  align-items: end;
 }
 .eyebrow {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--blue); font-weight: 700; margin-bottom: 30px;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--green);
+  margin-bottom: 20px;
+  padding: 6px 14px 6px 12px;
+  background: rgba(11, 25, 46, 0.68);
+  border: 1px solid rgba(167, 205, 72, 0.42);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
 }
-.eyebrow::before { content: ""; width: 28px; height: 1.5px; background: var(--blue); }
-.hero h1 {
-  font-family: var(--display); font-weight: 600;
-  font-size: clamp(32px, 4.6vw, 60px); line-height: 1.22;
-  letter-spacing: -0.035em; margin-bottom: 30px;
+.eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.hero-left h1 {
+  font-weight: 700;
+  font-size: clamp(34px, 4.5vw, 56px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  text-shadow: 0 8px 32px rgba(4, 12, 24, 0.85);
 }
-.hero h1 .accent { color: var(--blue); }
+.hero-left h1 .hl { color: var(--green); }
 .hero-sub {
-  font-size: 17px; line-height: 1.9; color: var(--ink2);
-  max-width: 560px; font-weight: 300;
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 300;
+  color: rgba(233, 240, 248, 0.90);
+  line-height: 1.8;
+  max-width: 560px;
 }
-.hero-meta { margin-top: 58px; display: flex; gap: 52px; flex-wrap: wrap; align-items: flex-end; }
-.hm-num { font-family: var(--figure); font-size: 54px; line-height: 1; color: var(--ink); }
-.hm-num small { font-size: 26px; }
-.hm-label { font-size: 12px; color: var(--gray); letter-spacing: 0.06em; margin-top: 10px; }
-.hm-divider { width: 1px; height: 48px; background: var(--line); }
 
-/* ── HERO INDEX (사례 바로가기) ── */
-.hero-index { border-top: 1.5px solid var(--ink); padding-top: 16px; }
-.idx-label {
-  font-size: 11px; letter-spacing: 0.18em; font-weight: 700;
-  color: var(--gray); margin-bottom: 4px;
+/* Glass Hero Index Panel */
+.hero-index {
+  background: rgba(11, 25, 46, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 22px 24px 12px;
+  box-shadow: 0 24px 60px rgba(3, 10, 20, 0.5);
 }
+.idx-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.14);
+  margin-bottom: 4px;
+}
+.idx-label { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; color: var(--green); }
+.idx-sub { font-size: 11.5px; color: var(--navy-20); }
 .idx-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 15px 0; border-bottom: 1px solid var(--line);
-  color: var(--ink); transition: color 0.25s;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 6px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  color: #FFFFFF;
+  transition: transform .2s ease, color .2s ease;
 }
-.idx-row:hover { color: var(--blue); }
-.idx-row-l { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
-.idx-no { font-family: var(--figure); font-size: 15px; color: var(--gray); }
-.idx-name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
-.idx-row svg { flex: none; transition: transform 0.25s; }
-.idx-row:hover svg { transform: translate(2px, -2px); }
-.idx-row.soon { color: var(--gray); border-bottom: none; }
-.idx-row.soon .idx-name { font-weight: 400; }
+.idx-row:last-child { border-bottom: 0; }
+.idx-row:not(.soon):hover { color: var(--green); transform: translateX(4px); }
+.idx-row-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.idx-no {
+  font-size: 11.5px; font-weight: 700; color: var(--green);
+  background: rgba(167, 205, 72, 0.14); border: 1px solid rgba(167, 205, 72, 0.3);
+  border-radius: 6px; padding: 2px 7px; flex-shrink: 0;
+}
+.idx-name { font-size: 14.5px; font-weight: 500; }
+.idx-metric { font-size: 12px; color: var(--navy-20); margin-top: 2px; }
+.idx-row svg { flex: none; opacity: 0.75; transition: transform .2s, opacity .2s; }
+.idx-row:not(.soon):hover svg { transform: translate(2px, -2px); opacity: 1; }
+.idx-row.soon { opacity: 0.52; }
+.idx-row.soon .idx-no { color: var(--navy-20); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
 
-/* ── SECTION LABEL ── */
+/* Hero KPI Bar */
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(11, 25, 46, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(3, 10, 20, 0.5);
+}
+.kpi { padding: 20px 24px; border-right: 1px solid rgba(255,255,255,.12); }
+.kpi:last-child { border-right: 0; }
+.kpi .val { font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; line-height: 1.08; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.kpi .val.accent { color: var(--green); }
+.kpi .lbl { font-size: 12.8px; color: var(--navy-20); }
+
+.hero-bottom-bar {
+  position: relative; z-index: 10;
+  max-width: 1180px; width: 100%; margin: 0 auto;
+  padding: 0 40px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.hero-disclaimer { font-size: 11px; color: rgba(208, 218, 230, 0.65); }
+.scroll-hint {
+  font-size: 11px; letter-spacing: 0.22em; color: rgba(208, 218, 230, 0.72);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.scroll-mouse {
+  width: 16px; height: 24px; border-radius: 8px;
+  border: 1.5px solid rgba(208, 218, 230, 0.55); position: relative;
+}
+.scroll-mouse::after {
+  content: ''; position: absolute; left: 50%; top: 4px;
+  width: 2.5px; height: 5px; margin-left: -1.25px; border-radius: 2px;
+  background: var(--green); animation: scrollWheel 1.8s ease-in-out infinite;
+}
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* =========================================================
+   ACT 2: CASE STUDIES VISUAL GRID
+   ========================================================= */
+.sec { padding: 96px 40px; }
+.sec.alt { background: var(--bg); }
+.sec-inner { max-width: 1100px; margin: 0 auto; }
 .sec-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  padding: 0 0 28px; border-bottom: 1.5px solid var(--ink);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   margin-bottom: 44px;
 }
-.sec-head h2 { font-family: var(--figure); font-weight: 400; font-size: 36px; letter-spacing: -0.01em; }
-.sec-head .count { font-size: 13px; color: var(--gray); letter-spacing: 0.08em; }
+.sec-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--green-text); margin-bottom: 10px; }
+.sec-title { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; line-height: 1.22; letter-spacing: -0.025em; color: var(--navy); margin-bottom: 18px; }
+.sec-head .ci-line { width: 104px; }
+.sec-count {
+  font-size: 13px; font-weight: 500; color: var(--navy);
+  background: var(--navy-10); border: 1px solid var(--navy-20);
+  padding: 6px 14px; border-radius: 999px;
+}
 
-/* ── CASES ── */
-.cases { padding: 0 0 104px; }
-.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
-
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
 .case-card {
-  display: flex; flex-direction: column; min-height: 412px;
-  background: var(--paper);
-  border: 1px solid var(--line); border-radius: 20px;
-  overflow: hidden; color: inherit;
-  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s, border-color 0.35s;
+  display: flex; flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(12, 28, 51, 0.05);
+  transition: transform .32s cubic-bezier(.16,1,.3,1), box-shadow .32s ease, border-color .32s ease;
+  will-change: transform;
 }
 .case-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 28px 60px -20px rgba(14,22,32,0.28);
-  border-color: transparent;
-  color: inherit;
+  border-color: var(--navy-20);
+  box-shadow: 0 26px 56px -14px rgba(11, 25, 46, 0.22);
 }
-/* colored top panel */
-.c-panel {
-  position: relative; padding: 30px 32px;
-  background: var(--accent); color: #fff; overflow: hidden;
+
+.c-visual {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  background: var(--navy-deep);
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px 26px;
+  color: #FFFFFF;
 }
-.c-panel::after {
-  content: ""; position: absolute; right: -40px; bottom: -74px;
-  width: 200px; height: 200px; border-radius: 50%;
-  background: rgba(255,255,255,0.08);
+.c-visual img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+  transition: transform .65s cubic-bezier(.16,1,.3,1);
 }
-.c-panel > * { position: relative; z-index: 1; }
-.c-panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.c-index { font-family: var(--figure); font-size: 16px; color: rgba(255,255,255,0.72); letter-spacing: 0.05em; }
-.c-loc { font-size: 11px; letter-spacing: 0.12em; color: rgba(255,255,255,0.88); font-weight: 700; }
+.case-card:hover .c-visual img { transform: scale(1.06); }
+.c-visual::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(11,25,46,0.45) 0%, rgba(11,25,46,0.08) 38%, rgba(11,25,46,0.72) 70%, rgba(8,19,36,0.94) 100%);
+}
+.c-v-top, .c-v-bot { position: relative; z-index: 2; }
+.c-v-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.c-no {
+  font-size: 12px; font-weight: 700; letter-spacing: .1em;
+  color: var(--green); background: rgba(11,25,46,0.72);
+  border: 1px solid rgba(167,205,72,0.45);
+  padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+}
+.c-loc {
+  font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.92);
+  background: rgba(11,25,46,0.62); padding: 4px 11px; border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.c-v-bot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .c-bignum {
-  font-family: var(--figure); font-size: 68px; line-height: 1;
-  margin-top: 22px; letter-spacing: -0.015em;
+  font-size: clamp(38px, 4vw, 52px); font-weight: 700; line-height: 1;
+  color: var(--green); letter-spacing: -0.02em;
+  text-shadow: 0 4px 20px rgba(4,12,24,0.8);
 }
-.c-bignum small { font-family: 'Noto Sans KR', sans-serif; font-size: 24px; font-weight: 400; margin-left: 5px; }
-.c-bignum-label { font-size: 12.5px; color: rgba(255,255,255,0.82); margin-top: 8px; }
-/* body */
-.c-body { display: flex; flex-direction: column; flex: 1; gap: 14px; padding: 26px 32px 28px; }
-.c-title { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -0.03em; }
-.c-desc { font-size: 14.5px; color: var(--body); line-height: 1.75; flex: 1; }
+.c-bignum small { font-size: 0.44em; font-weight: 500; color: #FFFFFF; margin-left: 4px; }
+.c-biglabel { font-size: 12.5px; font-weight: 500; color: rgba(240,245,252,0.96); margin-top: 6px; text-shadow: 0 2px 10px rgba(4,12,24,0.95); }
+.c-substat {
+  text-align: right; font-size: 12px; color: rgba(233,238,244,0.88);
+  background: rgba(11,25,46,0.68); border: 1px solid rgba(255,255,255,0.16);
+  padding: 8px 12px; border-radius: 8px; backdrop-filter: blur(8px);
+}
+.c-substat strong { display: block; color: #FFFFFF; font-size: 13.5px; font-weight: 700; }
+
+.c-body {
+  display: flex; flex-direction: column; flex: 1; gap: 14px;
+  padding: 26px 28px 26px;
+}
+.c-title { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+.c-desc { font-size: 14.5px; color: var(--text-2); line-height: 1.78; flex: 1; }
 .c-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .c-tag {
-  font-size: 11.5px; color: var(--ink2);
-  border: 1px solid var(--line); background: var(--cream);
-  border-radius: 999px; padding: 5px 12px;
+  font-size: 12px; font-weight: 500; color: var(--navy);
+  background: var(--navy-10); border-radius: 999px; padding: 4px 12px;
 }
 .c-foot {
   display: flex; align-items: center; justify-content: space-between;
-  padding-top: 20px; border-top: 1px solid var(--line);
+  padding-top: 18px; border-top: 1px solid var(--border);
 }
-.c-cta { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.c-cta { font-size: 14px; font-weight: 700; color: var(--navy); }
 .c-arrow {
-  width: 34px; height: 34px; flex: none; border-radius: 50%;
-  border: 1.5px solid var(--ink); color: var(--ink);
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--navy-10); color: var(--navy);
   display: flex; align-items: center; justify-content: center;
-  transition: background 0.3s, color 0.3s, transform 0.3s;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
 }
-.case-card:hover .c-arrow { background: var(--ink); color: #fff; transform: rotate(-45deg); }
+.case-card:hover .c-arrow { background: var(--navy); color: var(--green); transform: translateX(3px); }
 
-/* 다음 사례 자리표시 (2열 전체 폭) */
+/* Next Case Placeholder */
 .case-soon {
   grid-column: 1 / -1;
-  display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  padding: 34px 40px; border: 1.5px dashed var(--line); border-radius: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 28px 34px;
+  background: linear-gradient(135deg, #FAFCFF 0%, #F4F7FB 100%);
+  border: 1.5px dashed var(--navy-20);
+  border-radius: 16px;
 }
-.soon-l { display: flex; align-items: center; gap: 20px; }
+.soon-l { display: flex; align-items: center; gap: 18px; }
 .soon-mark {
   width: 44px; height: 44px; flex: none; border-radius: 50%;
-  border: 1.5px dashed var(--line2);
+  background: #FFFFFF; border: 1.5px dashed var(--navy-60); color: var(--navy);
   display: flex; align-items: center; justify-content: center;
 }
-.soon-t { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.03em; color: var(--ink2); }
-.soon-d { font-size: 13px; color: var(--gray); margin-top: 3px; }
-.soon-tag { font-size: 11px; letter-spacing: 0.16em; font-weight: 700; color: var(--gray); }
+.soon-t { font-size: 17px; font-weight: 700; color: var(--navy); }
+.soon-d { font-size: 13.5px; color: var(--text-2); margin-top: 2px; }
+.soon-tag {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .12em; color: var(--navy-60);
+  background: #FFFFFF; border: 1px solid var(--navy-20);
+  padding: 5px 12px; border-radius: 999px;
+}
 
-/* ── FOOTER ── */
-footer { background: var(--ink); color: rgba(255,255,255,0.62); }
-.footer-in {
-  max-width: 1180px; margin: 0 auto; padding: 54px 48px;
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: 48px; flex-wrap: wrap; font-size: 12px;
+/* =========================================================
+   ACT 3: 3-PILLAR KOREIT TRUST STRIP
+   ========================================================= */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card {
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px;
+  padding: 32px 26px; position: relative; overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
-.f-brand { font-family: var(--display); font-weight: 600; color: #fff; font-size: 17px; letter-spacing: -0.02em; }
-.f-brand-en { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.02em; margin: 6px 0 16px; }
-footer p { max-width: 560px; line-height: 1.8; }
-.f-link {
-  white-space: nowrap; color: rgba(255,255,255,0.82);
-  border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 2px;
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--green));
+  opacity: 0; transition: opacity .3s ease;
 }
-.f-link:hover { color: #fff; }
+.card:hover { transform: translateY(-4px); border-color: var(--navy-20); box-shadow: 0 14px 36px rgba(34,73,121,0.08); }
+.card:hover::before { opacity: 1; }
+.card .num { font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--green-text); margin-bottom: 14px; }
+.card h4 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.card p { font-size: 14.5px; color: var(--text-2); line-height: 1.78; }
 
-@media (max-width: 1080px) {
-  .hero-in { grid-template-columns: 1fr; gap: 0; }
-  .hero-index { display: none; }
+/* FOOTER (Official KOREIT Navy Block) */
+footer { background: var(--navy); color: rgba(255,255,255,.68); padding: 56px 40px 44px; }
+.foot { max-width: 1100px; margin: 0 auto; }
+.foot-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.15);
 }
-@media (max-width: 860px) {
-  .wrap, .header-in { padding-left: 24px; padding-right: 24px; }
-  .header-in { height: 60px; }
-  .footer-in { padding: 40px 24px; }
-  .hero { padding: 52px 0 44px; }
-  .hero h1 { line-height: 1.34; margin-bottom: 20px; }
-  .hero-sub { font-size: 15px; line-height: 1.85; }
-  .hero-meta { margin-top: 36px; gap: 30px; }
-  .hm-num { font-size: 40px; }
-  .hm-num small { font-size: 20px; }
-  .cases { padding-bottom: 56px; }
-  .sec-head { padding-bottom: 18px; margin-bottom: 26px; }
-  .sec-head h2 { font-size: 26px; }
-  .case-grid { grid-template-columns: 1fr; gap: 20px; }
-  .case-card { min-height: 0; border-radius: 18px; }
-  .c-panel { padding: 24px 24px 26px; }
-  .c-bignum { font-size: 54px; margin-top: 16px; }
-  .c-bignum small { font-size: 20px; }
-  .c-body { padding: 22px 24px 24px; gap: 12px; }
-  .c-title { font-size: 21px; }
-  .c-desc { font-size: 14px; }
-  .c-cta { font-size: 14px; }
-  .c-arrow { width: 44px; height: 44px; }   /* 터치 타깃 */
-  .case-soon { padding: 24px; border-radius: 18px; }
-  .soon-l { gap: 16px; }
-  .soon-mark { width: 40px; height: 40px; }
-  .soon-t { font-size: 16px; }
-  .soon-tag { display: none; }
-  .f-link { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
+.foot-top img { height: 28px; width: auto; }
+.foot-top a { font-size: 13px; color: rgba(255,255,255,.82); border-bottom: 1px solid rgba(255,255,255,.28); padding-bottom: 2px; }
+.foot-top a:hover { color: #FFFFFF; }
+.foot p { font-size: 12px; line-height: 1.85; }
+.foot .copy {
+  margin-top: 24px; color: rgba(255,255,255,.45);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition-duration: 0.01ms !important; }
-  .case-card:hover { transform: none; }
-  .case-card:hover .c-arrow { transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .scroll-mouse::after { animation: none; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .header-badge { display: none; }
+  .nav { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 760px) {
+  header { padding: 0 18px; height: 56px; }
+  .logo img { height: 24px; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 13px; padding: 17px 0; }
+  .hero-content { padding: 108px 20px 24px; gap: 28px; }
+  .hero-kpis { grid-template-columns: 1fr 1fr; }
+  .kpi { padding: 16px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .kpi:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.12); }
+  .kpi:nth-last-child(-n+2) { border-bottom: 0; }
+  .hero-bottom-bar { padding: 0 20px 14px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .sec { padding: 64px 20px; }
+  .case-grid, .grid-3 { grid-template-columns: 1fr; }
+  .case-soon { padding: 22px; flex-direction: column; align-items: flex-start; }
+  footer { padding: 40px 20px 32px; }
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-in">
-    <a href="/" class="logo" aria-label="홈으로">
-      <img class="logo-img" src="data:image/png;base64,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" alt="한국토지신탁 (KOREIT)" width="190" height="34">
-    </a>
-    <span class="header-tag">도시정비 우수사례</span>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header id="siteHeader">
+  <a href="https://koreit-case.github.io/" class="logo" aria-label="한국토지신탁 사례 홈">
+    <img src="sig_neg.png" alt="한국토지신탁 (KOREIT)" class="logo-neg">
+    <img src="sig_pos.png" alt="한국토지신탁 (KOREIT)" class="logo-pos">
+  </a>
+  <div class="header-right">
+    <span class="header-badge">도시정비 우수사례</span>
+    <nav class="nav">
+      <a href="https://koreit-case.github.io/jangmi/">여의도 장미</a>
+      <a href="https://koreit-case.github.io/yongwoon/">대전 용운주공</a>
+    </nav>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <div>
-      <div class="eyebrow">KOREIT · Case Studies</div>
-      <h1>신탁이 만든 차이,<br><span class="accent">사례로</span> 증명합니다.</h1>
-      <p class="hero-sub">각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지, 실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
-      <div class="hero-meta">
-        <div>
-          <div class="hm-num" id="count">2</div>
-          <div class="hm-label">등록된 사례</div>
-        </div>
-        <div class="hm-divider"></div>
-        <div>
-          <div class="hm-num">100<small>%</small></div>
-          <div class="hm-label">실측 데이터 기반</div>
-        </div>
-      </div>
+<!-- =========================================================
+     ACT 1: CINEMATIC 2.5D PORTAL HERO
+     ========================================================= -->
+<section class="hero-stage" id="heroStage">
+  <div class="parallax-world" aria-hidden="true">
+    <div class="p-layer" id="heroBg" style="z-index:1;">
+      <img src="assets/portal_hero_bg.jpg" alt="">
     </div>
-    <nav class="hero-index" aria-label="사례 바로가기">
-      <div class="idx-label">INDEX</div>
-      <div id="idx"></div>
-    </nav>
+    <div class="p-layer layer-glow"></div>
+    <div class="p-layer layer-behind-type" id="heroBehindType">
+      <div class="giant-wordmark">KOREIT CASE</div>
+    </div>
+    <div class="p-layer layer-vignette"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow">KOREIT · 도시정비 우수사례</div>
+        <h1>신탁이 만든 차이,<br><span class="hl">사례</span>로 증명합니다.</h1>
+        <p class="hero-sub">각 사업이 마주한 가장 어려운 관문을 한국토지신탁이 어떻게 돌파했는지, 실제 데이터로 기록한 도시정비 대표 사례 모음입니다.</p>
+      </div>
+
+      <nav class="hero-index" aria-label="사례 바로가기">
+        <div class="idx-head">
+          <span class="idx-label">사례 바로가기</span>
+          <span class="idx-sub" id="idxCount">2건 등록</span>
+        </div>
+        <div id="idx"></div>
+      </nav>
+    </div>
+
+    <div class="hero-kpis">
+      <div class="kpi"><div class="val accent" id="count" data-count="2" data-suffix="건">0건</div><div class="lbl">등록된 대표 사례</div></div>
+      <div class="kpi"><div class="val" data-count="100" data-suffix="%">0%</div><div class="lbl">실측 데이터 기반</div></div>
+      <div class="kpi"><div class="val" data-count="3" data-suffix="개월">0개월</div><div class="lbl">여의도 장미 일조권 돌파</div></div>
+      <div class="kpi"><div class="val accent" data-count="604" data-suffix="억">0억</div><div class="lbl">대전 용운주공 총 이익 개선</div></div>
+    </div>
+  </div>
+
+  <div class="hero-bottom-bar">
+    <span class="hero-disclaimer">※ 각 사례의 상세 수치·근거 자료·면책 안내사항은 개별 사례 페이지에서 확인하실 수 있습니다.</span>
+    <span class="scroll-hint" aria-hidden="true"><span class="scroll-mouse"></span>SCROLL</span>
   </div>
 </section>
 
-<section class="cases">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Case Studies</h2>
-      <span class="count" id="seccount">— 사례</span>
+<!-- =========================================================
+     ACT 2: CASE STUDIES CARDS
+     ========================================================= -->
+<section class="sec" id="cases">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">대표 사례 아카이브</div>
+        <h2 class="sec-title">현장에서 증명된 신탁방식 돌파구</h2>
+        <div class="ci-line"></div>
+      </div>
+      <span class="sec-count" id="seccount">2개 사례</span>
     </div>
-    <div class="case-grid" id="grid"></div>
+
+    <div class="case-grid reveal" id="grid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ACT 3: 3-PILLAR KOREIT TRUST STRIP
+     ========================================================= -->
+<section class="sec alt" id="pillars">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">한국토지신탁의 기준</div>
+        <h2 class="sec-title">사례들이 보여주는 세 가지 원칙</h2>
+        <div class="ci-line"></div>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="num">01 · 선제적 기술 검토</div>
+        <h4>가장 어려운 관문을 가장 먼저</h4>
+        <p>여의도 장미 아파트 재건축에서는 3차례 사업불가 판정을 10m×10m 일조 그리드 역산출로 3개월 만에 돌파하며 설계의 출발점을 바꿨습니다.</p>
+      </div>
+      <div class="card">
+        <div class="num">02 · 실질적 사업성 개선</div>
+        <h4>수입은 높이고, 공사비는 낮추고</h4>
+        <p>대전 용운주공 재건축에서는 도급공사비 절감(−508억)과 사업수입 증가(+300억)로 신탁보수 반영 후에도 604억원의 순이익 개선을 실현했습니다.</p>
+      </div>
+      <div class="card">
+        <div class="num">03 · 검증된 사업 수행력</div>
+        <h4>계획에서 대단지 준공까지</h4>
+        <p>한국토지신탁이 참여한 대전 용운주공(2,267세대) 대단지 재건축 준공 실적을 바탕으로, 착수 단계의 리스크 분석부터 준공·분담금 절감까지 책임 있게 완수합니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-in">
-    <div>
-      <div class="f-brand">한국토지신탁 (KOREIT)</div>
-      <div class="f-brand-en">Korea Real Estate Investment and Trust</div>
-      <p>본 자료는 한국토지신탁(주)의 자산이므로 무단 배포 및 전용을 금합니다. 상기 수치는 특정 사업 사례 기준이며 모든 사업에 동일하게 적용되지 않을 수 있습니다.</p>
+  <div class="foot">
+    <div class="foot-top">
+      <img src="sig_neg.png" alt="한국토지신탁 (KOREIT)">
+      <a href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a>
     </div>
-    <a class="f-link" href="https://www.koreit.co.kr" target="_blank" rel="noopener">www.koreit.co.kr</a>
+    <p>본 자료는 한국토지신탁(주)의 자산이므로 무단 배포 및 전용을 금합니다.</p>
+    <p>특정 시점의 개별 사례로 다른 사업장과 다를 수 있으며, 계획과 추정치는 인허가 등에 따라 변경될 수 있습니다. (대전 용운주공 신탁방식 수치는 최종 관리처분인가 기준)</p>
+    <p>금융투자상품은 자산가격변동 등에 따라 투자원금의 손실이 발생할 수 있으며, 그 손실은 투자자에게 귀속됩니다.</p>
+    <div class="copy"><span>ⓒ 2026 한국토지신탁</span><span>06132 서울특별시 강남구 테헤란로 137 코레이트타워 16~19F · T 02-3451-1100</span></div>
   </div>
 </footer>
 
 <script>
-// ── 사례 목록: 여기에 한 줄만 추가하면 카드·인덱스가 자동 생성됩니다 ──
-// tags 는 ' · ' 로 구분해 적으면 칩 하나씩으로 나뉩니다.
+// ── 사례 목록: 여기에 한 항목만 추가하면 히어로 인덱스·사례 카드가 자동 생성됩니다 ──
 const CASES = [
   {
-    loc: "여의도 · 재건축",
+    loc: "서울 여의도 · 재건축",
     title: "여의도 장미 아파트",
-    desc: "3번의 사업불가 판정을 받은 사업. 일조권을 설계 이전에 3개월간 치열하게 검토해 돌파구를 찾았습니다.",
-    bignum: "3<small>개월</small>", bigLabel: "일조권 집중 검토 기간",
-    tags: "일조권 · 사업성 검토",
-    accent: "#1B4FD8",
+    desc: "3번의 사업불가 판정을 받은 사업. 사업지를 10m×10m 그리드로 정밀 분석해 설계 이전 3개월 만에 일조권 돌파구를 찾았습니다.",
+    bignum: "3<small>개월</small>",
+    bigLabel: "일조권 문제 발견 → 해결 완료",
+    subStatTitle: "설명회 계획안 374세대",
+    subStatDesc: "추정 비례율 106.90%",
+    idxMetric: "3개월 돌파 · 10m 그리드 솔루션",
+    tags: "일조권 · 10m 그리드 · 사업성 검토",
+    img: "assets/jangmi_card.jpg",
     url: "https://koreit-case.github.io/jangmi/"
   },
   {
-    loc: "대전 · 재건축",
+    loc: "대전 동구 · 재건축",
     title: "대전 용운주공",
-    desc: "수익성 부족으로 정체됐던 재건축. 조합에서 신탁으로 전환한 후 수입 증가와 비용 절감을 동시에 실현했습니다.",
-    bignum: "603<small>억</small>", bigLabel: "총 이익 개선 (조합 대비)",
-    tags: "신탁전환 · 수익성 개선",
-    accent: "#0D7A5F",
+    desc: "수익성 부족으로 정체됐던 재건축. 한국토지신탁 참여 이후 수입 증가(+300억)와 사업비 절감(−304억)을 동시에 실현해 2,267세대 준공을 완료했습니다.",
+    bignum: "604<small>억</small>",
+    bigLabel: "총 이익 개선 (조합방식 재개 가정 대비)",
+    subStatTitle: "2,267세대 준공",
+    subStatDesc: "신탁 비례율 120.37%",
+    idxMetric: "+604억 개선 · 2,267세대 준공",
+    tags: "한국토지신탁 참여 · 수익성 개선 · 2,267세대 준공",
+    img: "assets/yongwoon_card.jpg",
     url: "https://koreit-case.github.io/yongwoon/"
   }
-  // { loc:"...", title:"...", desc:"...", bignum:"...", bigLabel:"...", tags:"...", accent:"#...", url:"https://koreit-case.github.io/새사례/" },
 ];
 
-const ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-const ARROW_UR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
-const PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3A997" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+const ARROW_UR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+const PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
 
 const no = i => String(i + 1).padStart(2, '0');
 const grid = document.getElementById('grid');
 const idx = document.getElementById('idx');
 
 CASES.forEach((c, i) => {
-  const chips = c.tags.split('·').map(t => '<span class="c-tag">' + t.trim() + '</span>').join('');
+  const chips = c.tags.split('·').map(t => `<span class="c-tag">${t.trim()}</span>`).join('');
   const a = document.createElement('a');
   a.className = 'case-card';
   a.id = 'case-' + no(i);
   a.href = c.url;
-  a.style.setProperty('--accent', c.accent);
   a.innerHTML = `
-    <div class="c-panel">
-      <div class="c-panel-top">
-        <span class="c-index">${no(i)}</span>
+    <div class="c-visual">
+      <img src="${c.img}" alt="${c.title} 대표 이미지">
+      <div class="c-v-top">
+        <span class="c-no">CASE ${no(i)}</span>
         <span class="c-loc">${c.loc}</span>
       </div>
-      <div class="c-bignum">${c.bignum}</div>
-      <div class="c-bignum-label">${c.bigLabel}</div>
+      <div class="c-v-bot">
+        <div>
+          <div class="c-bignum">${c.bignum}</div>
+          <div class="c-biglabel">${c.bigLabel}</div>
+        </div>
+        <div class="c-substat">
+          <strong>${c.subStatTitle}</strong>
+          ${c.subStatDesc}
+        </div>
+      </div>
     </div>
     <div class="c-body">
       <h3 class="c-title">${c.title}</h3>
@@ -368,16 +689,18 @@ CASES.forEach((c, i) => {
 
   const row = document.createElement('a');
   row.className = 'idx-row';
-  row.href = '#case-' + no(i);
+  row.href = c.url;
   row.innerHTML = `
-    <span class="idx-row-l">
+    <div class="idx-row-l">
       <span class="idx-no">${no(i)}</span>
-      <span class="idx-name">${c.title}</span>
-    </span>${ARROW_UR}`;
+      <div>
+        <div class="idx-name">${c.title}</div>
+        <div class="idx-metric">${c.idxMetric}</div>
+      </div>
+    </div>${ARROW_UR}`;
   idx.appendChild(row);
 });
 
-// "다음 사례" 자리표시
 const soon = document.createElement('div');
 soon.className = 'case-soon';
 soon.innerHTML = `
@@ -385,24 +708,95 @@ soon.innerHTML = `
     <span class="soon-mark">${PLUS}</span>
     <div>
       <div class="soon-t">사례는 계속 추가됩니다</div>
-      <div class="soon-d">새 BP 사례가 준비되는 대로 이곳에 등록됩니다.</div>
+      <div class="soon-d">새로운 도시정비 우수사례가 준비되는 대로 이곳에 등록됩니다.</div>
     </div>
   </div>
-  <span class="soon-tag">NEXT CASE</span>`;
+  <span class="soon-tag">다음 사례 준비 중</span>`;
 grid.appendChild(soon);
 
 const soonRow = document.createElement('div');
 soonRow.className = 'idx-row soon';
 soonRow.innerHTML = `
-  <span class="idx-row-l">
+  <div class="idx-row-l">
     <span class="idx-no">${no(CASES.length)}</span>
-    <span class="idx-name">준비 중</span>
-  </span>`;
+    <div>
+      <div class="idx-name">다음 사례 준비 중</div>
+      <div class="idx-metric">신규 우수사례 순차 등록 예정</div>
+    </div>
+  </div>`;
 idx.appendChild(soonRow);
 
-document.getElementById('count').textContent = CASES.length;
+document.getElementById('count').dataset.count = CASES.length;
 document.getElementById('seccount').textContent = CASES.length + '개 사례';
-</script>
+document.getElementById('idxCount').textContent = CASES.length + '건 등록';
 
+// Count-up
+function countUp(el) {
+  if (el.dataset.counted) return;
+  el.dataset.counted = '1';
+  const target = parseInt(el.dataset.count, 10);
+  const suffix = el.dataset.suffix || '';
+  const start = performance.now();
+  const duration = 1250;
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+window.addEventListener('load', () => {
+  setTimeout(() => document.querySelectorAll('.hero-kpis [data-count]').forEach(countUp), 220);
+});
+
+// Reveal Observer
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('visible');
+    io.unobserve(en.target);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Scroll & 2.5D Parallax
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = document.getElementById('siteHeader');
+const progressBar = document.getElementById('scrollProgress');
+const heroStage = document.getElementById('heroStage');
+const heroBg = document.getElementById('heroBg');
+const heroBehindType = document.getElementById('heroBehindType');
+
+let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+if (!prefersReduced) {
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+}
+
+function updateMotion() {
+  const sy = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (maxScroll > 0 ? (sy / maxScroll) * 100 : 0) + '%';
+
+  if (sy > 80) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+
+  if (!prefersReduced && heroStage) {
+    curX += (mouseX - curX) * 0.08;
+    curY += (mouseY - curY) * 0.08;
+    const heroH = heroStage.offsetHeight || 760;
+    if (sy < heroH * 1.3) {
+      const sr = sy / heroH;
+      heroBg.style.transform = `translate3d(${(-curX * 10).toFixed(1)}px, ${(-curY * 6 - sr * 40).toFixed(1)}px, 0) scale(1.06)`;
+      heroBehindType.style.transform = `translate3d(${(-curX * 22).toFixed(1)}px, ${(-curY * 10 + sr * 85).toFixed(1)}px, 0)`;
+    }
+  }
+  requestAnimationFrame(updateMotion);
+}
+requestAnimationFrame(updateMotion);
+</script>
 </body>
 </html>
